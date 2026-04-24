@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onika Sabrina Design | Website Designer in Great Barr, Birmingham</title>
+<meta name="description" content="Professional website design from £1,500. Fast, affordable websites for side hustles & small businesses in Birmingham. 2-4 week turnaround. No agencies, no hidden fees.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lekton:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --sage: #A5B490;
+    --sage-dark: #8a9a74;
+    --sage-light: #d8e4ce;
+    --sage-xlight: #f0f5ec;
+    --brown: #8E6E46;
+    --brown-light: #b89060;
+    --brown-dark: #6e5234;
+    --ink: #333333;
+    --ink-mid: #555555;
+    --ink-light: #777777;
+    --ink-xlight: #999999;
+    --bg: #FFFFFF;
+    --bg-warm: #F9F7F4;
+    --bg-darker: #F2EEE8;
+    --border: #e4e0da;
+    --border-light: #eeebe6;
+    --font: 'Lekton', 'Courier New', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); color: var(--ink); background: var(--bg); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* ── UTILITY ── */
+  .eyebrow {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--brown); display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
+  }
+  .eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--brown); flex-shrink: 0; }
+  .eyebrow--sage { color: var(--sage-dark); }
+  .eyebrow--sage::before { background: var(--sage-dark); }
+  .eyebrow--white { color: rgba(255,255,255,0.7); }
+  .eyebrow--white::before { background: rgba(255,255,255,0.4); }
+  .section-h2 { font-size: 34px; font-weight: 700; line-height: 1.12; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 16px; }
+  .section-body { font-size: 15px; line-height: 1.8; color: var(--ink-light); }
+  .btn { display: inline-block; font-family: var(--font); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; border: none; }
+  .btn-primary { background: var(--sage); color: #fff; padding: 14px 28px; }
+  .btn-primary:hover { background: var(--sage-dark); }
+  .btn-secondary { background: transparent; color: var(--brown); padding: 13px 27px; border: 1.5px solid var(--brown); }
+  .btn-secondary:hover { background: var(--brown); color: #fff; }
+  .btn-ghost { background: transparent; color: #fff; padding: 13px 27px; border: 1.5px solid rgba(255,255,255,0.45); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+  .btn-white { background: #fff; color: var(--brown-dark); padding: 14px 28px; }
+  .btn-white:hover { background: #f5f0eb; }
+
+  /* ── LOCATION BAR ── */
+  .loc-bar {
+    background: var(--sage-xlight); border-bottom: 1px solid var(--sage-light);
+    padding: 9px 48px; display: flex; align-items: center; gap: 12px;
+  }
+  .loc-bar-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage-dark); font-weight: 700; flex-shrink: 0; }
+  .loc-bar-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .loc-bar-links a { font-size: 12px; color: var(--ink-light); transition: color 0.2s; }
+  .loc-bar-links a:hover { color: var(--brown); }
+  .loc-sep { color: var(--border); font-size: 11px; }
+
+  /* ── NAV ── */
+  .nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 48px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: var(--bg); z-index: 200;
+    transition: box-shadow 0.2s;
+  }
+  .nav.scrolled { box-shadow: 0 1px 16px rgba(0,0,0,0.06); }
+  .nav-logo { font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-light); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--sage-dark); }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-phone { font-size: 13px; color: var(--ink-mid); letter-spacing: 0.03em; }
+  .nav-mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+  .mobile-menu { display: none; }
+
+  /* ── HERO ── */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 90px); }
+  .hero-left {
+    padding: 80px 48px; display: flex; flex-direction: column; justify-content: center;
+    border-right: 1px solid var(--border); animation: fadeUp 0.7s ease both;
+  }
+  .hero-h1 {
+    font-size: 50px; font-weight: 700; line-height: 1.08; letter-spacing: -0.015em;
+    color: var(--ink); margin-bottom: 24px;
+  }
+  .hero-h1 em { font-style: italic; color: var(--sage-dark); }
+  .hero-sub { font-size: 16px; line-height: 1.75; color: var(--ink-light); max-width: 440px; margin-bottom: 36px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+  .hero-trust { display: flex; align-items: center; gap: 12px; }
+  .hero-trust-badge {
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-xlight);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .hero-trust-badge svg { opacity: 0.5; }
+  .hero-trust-sep { width: 1px; height: 14px; background: var(--border); }
+  .hero-right {
+    background: var(--bg-warm); position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    animation: fadeIn 0.9s ease both 0.2s;
+  }
+  .hero-visual {
+    width: 100%; height: 100%; min-height: 520px;
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 0;
+    position: relative;
+  }
+  .hero-visual-monogram {
+    width: 120px; height: 120px; border: 1.5px solid var(--sage);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .hero-visual-monogram span { font-size: 36px; font-weight: 700; color: var(--sage-dark); letter-spacing: 0.04em; }
+  .hero-visual-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-xlight); }
+  .hero-visual-tagline { font-size: 13px; color: var(--ink-light); margin-top: 8px; font-style: italic; }
+  /* Decorative grid lines */
+  .hero-right::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(var(--border-light) 1px, transparent 1px), linear-gradient(90deg, var(--border-light) 1px, transparent 1px);
+    background-size: 40px 40px; opacity: 0.5;
+  }
+  .hero-visual { position: relative; z-index: 1; }
+
+  /* ── STATS ── */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .stat {
+    padding: 32px 40px; border-right: 1px solid var(--border);
+    animation: fadeUp 0.5s ease both;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 30px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; margin-bottom: 6px; }
+  .stat-num span { font-size: 18px; }
+  .stat-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-xlight); }
+
+  /* ── INTRO STRIP ── */
+  .intro-strip {
+    padding: 52px 48px; background: var(--sage);
+    display: grid; grid-template-columns: 220px 1fr; gap: 64px; align-items: center;
+  }
+  .intro-strip-left { }
+  .intro-strip-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 10px; }
+  .intro-strip-loc { font-size: 18px; font-weight: 700; color: #fff; }
+  .intro-strip-text { font-size: 18px; line-height: 1.75; color: #fff; font-weight: 400; }
+  .intro-strip-text strong { font-weight: 700; }
+
+  /* ── WHY ── */
+  .why { padding: 96px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .why-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 4px; }
+  .why-item { background: var(--bg); padding: 28px 22px; }
+  .why-icon { width: 36px; height: 36px; margin-bottom: 14px; }
+  .why-item-title { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); margin-bottom: 8px; }
+  .why-item-text { font-size: 13px; line-height: 1.65; color: var(--ink-light); }
+  .why-links { margin-top: 32px; display: flex; flex-direction: column; gap: 10px; }
+  .why-link { font-size: 13px; color: var(--brown); display: flex; align-items: center; gap: 8px; transition: gap 0.2s; }
+  .why-link:hover { gap: 12px; }
+  .why-link::before { content: '→'; }
+
+  /* ── HOW IT WORKS ── */
+  .how { padding: 96px 48px; background: var(--bg-warm); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .how-header { display: grid; grid-template-columns: 1fr 1.6fr; gap: 64px; align-items: end; margin-bottom: 56px; }
+  .how-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .how-step { padding: 36px 28px; border-left: 1px solid var(--border); }
+  .how-step:nth-child(1), .how-step:nth-child(4) { border-left: none; }
+  .how-step-row-2 { border-top: 1px solid var(--border); }
+  .step-num { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage-dark); font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .step-num::after { content: ''; flex: 1; height: 1px; background: var(--sage-light); }
+  .step-icon { width: 28px; height: 28px; margin-bottom: 14px; }
+  .step-title { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  .step-body { font-size: 13px; line-height: 1.7; color: var(--ink-light); }
+  .how-cta { margin-top: 52px; padding-top: 40px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  .how-cta-text { font-size: 15px; color: var(--ink-light); }
+  .how-cta-text strong { color: var(--ink); }
+
+  /* ── PORTFOLIO ── */
+  .portfolio { padding: 96px 48px; }
+  .portfolio-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 44px; }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .portfolio-item { background: var(--bg); overflow: hidden; }
+  .portfolio-thumb {
+    height: 200px; display: flex; align-items: center; justify-content: center;
+    border-bottom: 1px solid var(--border); position: relative; overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .portfolio-item:hover .portfolio-thumb { transform: scale(1.02); }
+  .thumb-fiwi { background: #e8f2e1; }
+  .thumb-culture { background: #1a1a2e; }
+  .thumb-stoic { background: #f0ebe4; }
+  .thumb-label { font-size: 18px; font-weight: 700; letter-spacing: 0.04em; }
+  .portfolio-info { padding: 22px 20px; }
+  .portfolio-tag { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brown); margin-bottom: 8px; }
+  .portfolio-title { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .portfolio-desc { font-size: 13px; line-height: 1.65; color: var(--ink-light); margin-bottom: 14px; }
+  .portfolio-link { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sage-dark); display: inline-flex; align-items: center; gap: 6px; transition: gap 0.2s; }
+  .portfolio-link:hover { gap: 10px; color: var(--brown); }
+
+  /* ── PRICING ── */
+  .pricing { padding: 96px 48px; background: #1e1e1e; }
+  .pricing-header { margin-bottom: 52px; }
+  .pricing-h2 { font-size: 34px; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.08); }
+  .pricing-card { background: #262626; padding: 36px 28px; }
+  .pricing-card.featured { background: var(--sage); }
+  .pricing-tier { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 18px; }
+  .pricing-card.featured .pricing-tier { color: rgba(255,255,255,0.75); }
+  .pricing-price { font-size: 42px; font-weight: 700; color: #fff; line-height: 1; margin-bottom: 4px; }
+  .pricing-period { font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 24px; }
+  .pricing-card.featured .pricing-period { color: rgba(255,255,255,0.65); }
+  .pricing-divider { height: 1px; background: rgba(255,255,255,0.1); margin-bottom: 24px; }
+  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+  .pricing-features li { font-size: 13px; color: rgba(255,255,255,0.65); display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; }
+  .pricing-card.featured .pricing-features li { color: rgba(255,255,255,0.9); }
+  .pricing-features li svg { flex-shrink: 0; margin-top: 2px; }
+  .btn-pricing {
+    width: 100%; padding: 13px; font-family: var(--font); font-size: 12px;
+    letter-spacing: 0.1em; text-transform: uppercase; border: 1.5px solid rgba(255,255,255,0.2);
+    background: transparent; color: #fff; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-pricing:hover { background: rgba(255,255,255,0.1); }
+  .pricing-card.featured .btn-pricing { background: #fff; color: var(--sage-dark); border-color: #fff; }
+  .pricing-card.featured .btn-pricing:hover { background: #f0f0f0; }
+  .pricing-note { margin-top: 28px; font-size: 12px; color: rgba(255,255,255,0.35); text-align: center; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { padding: 96px 48px; border-top: 1px solid var(--border); }
+  .test-header { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; align-items: end; margin-bottom: 52px; }
+  .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .test-card { background: var(--bg-warm); padding: 32px 26px; border: 1px solid var(--border); }
+  .test-stars { display: flex; gap: 4px; margin-bottom: 16px; }
+  .test-quote { font-size: 15px; line-height: 1.75; color: var(--ink); margin-bottom: 20px; font-style: italic; }
+  .test-quote::before { content: '\201C'; font-size: 28px; color: var(--sage); line-height: 0; vertical-align: -10px; margin-right: 1px; }
+  .test-author { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); font-weight: 700; }
+  .test-role { font-size: 12px; color: var(--ink-xlight); margin-top: 3px; }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    padding: 80px 48px; background: var(--brown);
+    display: flex; justify-content: space-between; align-items: center; gap: 48px;
+  }
+  .cta-band-title { font-size: 32px; font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 10px; }
+  .cta-band-sub { font-size: 14px; color: rgba(255,255,255,0.7); }
+  .cta-band-actions { display: flex; gap: 12px; flex-shrink: 0; }
+
+  /* ── FOOTER ── */
+  .footer { padding: 60px 48px 36px; border-top: 1px solid var(--border); }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 44px; }
+  .footer-brand-name { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-bottom: 12px; }
+  .footer-brand-body { font-size: 13px; line-height: 1.7; color: var(--ink-light); margin-bottom: 20px; }
+  .footer-social { display: flex; gap: 8px; }
+  .footer-social-link {
+    width: 34px; height: 34px; background: var(--sage-xlight);
+    display: flex; align-items: center; justify-content: center; transition: background 0.2s;
+  }
+  .footer-social-link:hover { background: var(--sage-light); }
+  .footer-col-title { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); font-weight: 700; margin-bottom: 16px; }
+  .footer-col-links { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .footer-col-links a { font-size: 13px; color: var(--ink-light); transition: color 0.2s; }
+  .footer-col-links a:hover { color: var(--sage-dark); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 12px; color: var(--ink-xlight); }
+  .footer-loc { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-xlight); display: flex; align-items: center; gap: 8px; }
+  .footer-loc::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--sage); display: inline-block; }
+  .footer-legal { display: flex; gap: 20px; }
+  .footer-legal a { font-size: 12px; color: var(--ink-xlight); }
+  .footer-legal a:hover { color: var(--ink-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-h1 { font-size: 40px; }
+    .why, .how-header, .test-header, .intro-strip { grid-template-columns: 1fr; gap: 40px; }
+    .pricing-grid, .test-grid, .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+    .cta-band { flex-direction: column; text-align: center; }
+    .cta-band-actions { justify-content: center; }
+  }
+  @media (max-width: 768px) {
+    .nav { padding: 16px 20px; }
+    .nav-links, .nav-phone { display: none; }
+    .nav-mobile-toggle { display: block; }
+    .mobile-menu.open {
+      display: flex; flex-direction: column; gap: 0;
+      position: fixed; inset: 0; background: var(--bg); z-index: 300;
+      padding: 20px; top: 56px;
+    }
+    .mobile-menu.open a {
+      display: block; padding: 16px 0; font-size: 13px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--border);
+    }
+    .loc-bar, .stats, .hero-stats { padding: 12px 20px; }
+    .hero-left, .why, .how, .portfolio, .testimonials, .pricing, .cta-band, .footer { padding-left: 20px; padding-right: 20px; }
+    .hero-left { padding-top: 52px; padding-bottom: 52px; }
+    .hero-h1 { font-size: 32px; }
+    .section-h2 { font-size: 26px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat { border-bottom: 1px solid var(--border); }
+    .pricing-grid, .test-grid, .portfolio-grid { grid-template-columns: 1fr; }
+    .how-steps { grid-template-columns: 1fr; }
+    .how-step { border-left: none; border-top: 1px solid var(--border); }
+    .how-step:first-child { border-top: none; }
+    .why-features { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .portfolio-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .intro-strip { padding: 40px 20px; }
+    .cta-band { padding: 52px 20px; }
+    .footer { padding: 48px 20px 28px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .footer-legal { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOCATION BAR -->
+<div class="loc-bar">
+  <span class="loc-bar-label">Serving</span>
+  <div class="loc-bar-links">
+    <a href="#">Great Barr</a><span class="loc-sep">·</span>
+    <a href="#">Perry Barr</a><span class="loc-sep">·</span>
+    <a href="#">Handsworth</a><span class="loc-sep">·</span>
+    <a href="#">West Bromwich</a><span class="loc-sep">·</span>
+    <a href="#">Sutton Coldfield</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">Onika Sabrina Design</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:07901154628" class="nav-phone">07901 154 628</a>
+    <a href="https://tally.so/r/WOE8Rk" class="btn btn-primary" target="_blank">Free Quote</a>
+    <button class="nav-mobile-toggle" id="menuToggle" aria-label="Menu">
+      <svg width="22" height="16" viewBox="0 0 22 16" fill="none">
+        <rect y="0" width="22" height="2" fill="#333"/>
+        <rect y="7" width="22" height="2" fill="#333"/>
+        <rect y="14" width="22" height="2" fill="#333"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#testimonials">Testimonials</a>
+  <a href="#contact">Contact</a>
+  <a href="tel:07901154628" style="color:var(--brown)!important">07901 154 628</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left" id="about">
+    <div class="eyebrow">Website Designer · Great Barr, Birmingham</div>
+    <h1 class="hero-h1">Professional websites for <em>side hustles</em> &amp; small businesses</h1>
+    <p class="hero-sub">Fast, affordable website design from £1,500. No agencies, no long timelines, no hidden fees. You work directly with me — from first call to launch day.</p>
+    <div class="hero-actions">
+      <a href="https://tally.so/r/WOE8Rk" class="btn btn-primary" target="_blank">Book Free Discovery Call</a>
+      <a href="#services" class="btn btn-secondary">View Pricing</a>
+    </div>
+    <div class="hero-trust">
+      <div class="hero-trust-badge">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1L8.5 5H13L9.5 7.5L11 11.5L7 9L3 11.5L4.5 7.5L1 5H5.5L7 1Z" stroke="#999" stroke-width="1" fill="none"/></svg>
+        No sales pressure
+      </div>
+      <div class="hero-trust-sep"></div>
+      <div class="hero-trust-badge">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#999" stroke-width="1"/><path d="M5 7L6.5 8.5L9.5 5.5" stroke="#999" stroke-width="1.2"/></svg>
+        Payment plans available
+      </div>
+      <div class="hero-trust-sep"></div>
+      <div class="hero-trust-badge">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="2.5" width="11" height="9" rx="1" stroke="#999" stroke-width="1"/><path d="M1.5 5.5H12.5" stroke="#999" stroke-width="1"/></svg>
+        2–4 week turnaround
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-visual-monogram"><span>OS</span></div>
+      <div class="hero-visual-label">Onika Sabrina Design</div>
+      <div class="hero-visual-tagline">Great Barr, Birmingham</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat reveal">
+    <div class="stat-num">£<span>1,500</span></div>
+    <div class="stat-label">Starting package price</div>
+  </div>
+  <div class="stat reveal" style="transition-delay:0.1s">
+    <div class="stat-num">2<span>–4 wks</span></div>
+    <div class="stat-label">Delivery turnaround</div>
+  </div>
+  <div class="stat reveal" style="transition-delay:0.2s">
+    <div class="stat-num">1<span>:1</span></div>
+    <div class="stat-label">Direct access to Onika</div>
+  </div>
+  <div class="stat reveal" style="transition-delay:0.3s">
+    <div class="stat-num">£<span>0</span></div>
+    <div class="stat-label">Discovery call — no obligation</div>
+  </div>
+</div>
+
+<!-- INTRO STRIP -->
+<div class="intro-strip reveal">
+  <div class="intro-strip-left">
+    <div class="intro-strip-label">Based in</div>
+    <div class="intro-strip-loc">Great Barr, Birmingham</div>
+  </div>
+  <p class="intro-strip-text">I'm Onika — a website designer serving side hustlers, consultants, authors, wellness practitioners and service businesses across Birmingham &amp; the UK. <strong>You get direct access to me. No middlemen, no corporate overheads, no surprises.</strong></p>
+</div>
+
+<!-- WHY -->
+<section class="why" id="services">
+  <div class="why-left reveal">
+    <div class="eyebrow">Why choose me</div>
+    <h2 class="section-h2">The alternative to agencies that charge £15k and take 3 months</h2>
+    <p class="section-body">Based in Great Barr, I work with entrepreneurs building businesses alongside their 9-5s and founders launching their first venture. My prices are transparent upfront — no forced discovery calls just to find out what things cost.</p>
+    <div class="why-links">
+      <a href="#" class="why-link">How much does a website cost in the UK?</a>
+      <a href="#" class="why-link">Web designer vs agency in Birmingham — which to choose?</a>
+    </div>
+  </div>
+  <div class="why-features reveal" style="transition-delay:0.15s">
+    <!-- Local -->
+    <div class="why-item">
+      <svg class="why-icon" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="16" r="5.5" stroke="#A5B490" stroke-width="1.5"/>
+        <path d="M18 4C11.37 4 6 9.37 6 16C6 24 18 32 18 32C18 32 30 24 30 16C30 9.37 24.63 4 18 4Z" stroke="#A5B490" stroke-width="1.5" fill="none"/>
+      </svg>
+      <div class="why-item-title">Local &amp; Accessible</div>
+      <div class="why-item-text">Based in Great Barr. In-person for Birmingham clients, remote UK-wide. You deal with me directly.</div>
+    </div>
+    <!-- Affordable -->
+    <div class="why-item">
+      <svg class="why-icon" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="18" r="12" stroke="#A5B490" stroke-width="1.5"/>
+        <path d="M18 10V12M18 24V26M14 14.5C14 13.12 15.79 12 18 12C20.21 12 22 13.12 22 14.5C22 15.88 20.21 17 18 17C15.79 17 14 18.12 14 19.5C14 20.88 15.79 22 18 22C20.21 22 22 20.88 22 19.5" stroke="#A5B490" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="why-item-title">Affordable</div>
+      <div class="why-item-text">£1,500–£4,750 packages. Agencies charge £10k–£15k minimum. Same quality, fairer price.</div>
+    </div>
+    <!-- Fast -->
+    <div class="why-item">
+      <svg class="why-icon" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="18" r="12" stroke="#A5B490" stroke-width="1.5"/>
+        <path d="M18 10V18L22 22" stroke="#A5B490" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="why-item-title">Fast</div>
+      <div class="why-item-text">2–4 week turnaround. Agencies take 8–12 weeks. Your business can't wait that long.</div>
+    </div>
+    <!-- Transparent -->
+    <div class="why-item">
+      <svg class="why-icon" viewBox="0 0 36 36" fill="none">
+        <rect x="8" y="8" width="20" height="20" rx="2" stroke="#A5B490" stroke-width="1.5"/>
+        <path d="M13 18L16.5 21.5L23 14.5" stroke="#A5B490" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="why-item-title">Transparent</div>
+      <div class="why-item-text">Clear pricing upfront. No forced calls just to get a quote. No hidden fees at invoice time.</div>
+    </div>
+    <!-- Personal -->
+    <div class="why-item">
+      <svg class="why-icon" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="14" r="5" stroke="#A5B490" stroke-width="1.5"/>
+        <path d="M8 28C8 23.58 12.48 20 18 20C23.52 20 28 23.58 28 28" stroke="#A5B490" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="why-item-title">Personal</div>
+      <div class="why-item-text">Work directly with Onika — not a sales team, account manager, or offshore developer.</div>
+    </div>
+    <!-- Payment plans -->
+    <div class="why-item">
+      <svg class="why-icon" viewBox="0 0 36 36" fill="none">
+        <rect x="6" y="10" width="24" height="16" rx="2" stroke="#A5B490" stroke-width="1.5"/>
+        <path d="M6 16H30" stroke="#A5B490" stroke-width="1.5"/>
+        <path d="M11 22H15M20 22H25" stroke="#A5B490" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="why-item-title">Side-hustle Friendly</div>
+      <div class="why-item-text">Payment plans available. Built for busy entrepreneurs managing a business alongside a job.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="how-header reveal">
+    <div>
+      <div class="eyebrow eyebrow--sage">The process</div>
+      <h2 class="section-h2" style="margin-bottom:0">How it works</h2>
+    </div>
+    <p class="section-body">From first conversation to live website — a clear, no-surprises process designed around busy entrepreneurs.</p>
+  </div>
+  <div class="how-steps">
+    <!-- Step 1 -->
+    <div class="how-step reveal">
+      <div class="step-num">01</div>
+      <svg class="step-icon" viewBox="0 0 28 28" fill="none">
+        <path d="M14 3L16.5 9.5H23.5L18 13.5L20 20L14 16L8 20L10 13.5L4.5 9.5H11.5L14 3Z" stroke="#A5B490" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+      </svg>
+      <div class="step-title">Scope &amp; Strategy</div>
+      <div class="step-body">We start with a free 20-minute discovery call to understand your business, goals and audience. I send a clear proposal with everything scoped and priced upfront.</div>
+    </div>
+    <!-- Step 2 -->
+    <div class="how-step reveal" style="transition-delay:0.1s">
+      <div class="step-num">02</div>
+      <svg class="step-icon" viewBox="0 0 28 28" fill="none">
+        <rect x="3" y="4" width="22" height="17" rx="1.5" stroke="#A5B490" stroke-width="1.2"/>
+        <path d="M8 9H20M8 13H16M8 17H12" stroke="#A5B490" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <div class="step-title">Content &amp; Copy</div>
+      <div class="step-body">I guide you on exactly what content is needed. Copywriting guidance is included; professional copywriting and photography are available as add-ons.</div>
+    </div>
+    <!-- Step 3 -->
+    <div class="how-step reveal" style="transition-delay:0.2s">
+      <div class="step-num">03</div>
+      <svg class="step-icon" viewBox="0 0 28 28" fill="none">
+        <rect x="3" y="3" width="22" height="22" rx="2" stroke="#A5B490" stroke-width="1.2"/>
+        <path d="M7 8H21M7 13H21M7 18H14" stroke="#A5B490" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="20" cy="19" r="4" fill="#F9F7F4" stroke="#A5B490" stroke-width="1.2"/>
+        <path d="M18.5 19L19.5 20L21.5 18" stroke="#A5B490" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="step-title">Design &amp; Build</div>
+      <div class="step-body">I design and develop your site with your brand, goals and SEO built in from the start. You see progress in real time — no waiting weeks for a first reveal.</div>
+    </div>
+    <!-- Step 4 -->
+    <div class="how-step how-step-row-2 reveal" style="transition-delay:0.05s">
+      <div class="step-num">04</div>
+      <svg class="step-icon" viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="14" r="10" stroke="#A5B490" stroke-width="1.2"/>
+        <path d="M9 14L12.5 17.5L19 10.5" stroke="#A5B490" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="step-title">Review &amp; Refine</div>
+      <div class="step-body">You review and give feedback. I refine until it's exactly right. Unlimited revisions within scope — your satisfaction is what matters.</div>
+    </div>
+    <!-- Step 5 -->
+    <div class="how-step how-step-row-2 reveal" style="transition-delay:0.15s">
+      <div class="step-num">05</div>
+      <svg class="step-icon" viewBox="0 0 28 28" fill="none">
+        <rect x="3" y="5" width="16" height="18" rx="1.5" stroke="#A5B490" stroke-width="1.2"/>
+        <rect x="9" y="5" width="16" height="18" rx="1.5" stroke="#A5B490" stroke-width="1.2" fill="#F9F7F4"/>
+        <path d="M13 11H21M13 15H19M13 19H17" stroke="#A5B490" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <div class="step-title">Testing</div>
+      <div class="step-body">Full cross-device and browser testing. Speed, accessibility, forms and SEO checks — everything validated before anything goes live.</div>
+    </div>
+    <!-- Step 6 -->
+    <div class="how-step how-step-row-2 reveal" style="transition-delay:0.25s">
+      <div class="step-num">06</div>
+      <svg class="step-icon" viewBox="0 0 28 28" fill="none">
+        <path d="M14 4L17 10.5L24 11.5L19 16.5L20.5 24L14 20.5L7.5 24L9 16.5L4 11.5L11 10.5L14 4Z" stroke="#A5B490" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+      </svg>
+      <div class="step-title">Launch</div>
+      <div class="step-body">Go live. I handle the technical side of launch and provide a handover guide so you can confidently manage your site from day one.</div>
+    </div>
+  </div>
+  <div class="how-cta reveal">
+    <p class="how-cta-text">Ready to start? <strong>Book a free 20-minute discovery call.</strong> No sales pressure, no obligation.</p>
+    <a href="https://tally.so/r/WOE8Rk" class="btn btn-primary" target="_blank">Book a Call</a>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="portfolio-header reveal">
+    <div>
+      <div class="eyebrow">Portfolio</div>
+      <h2 class="section-h2" style="margin-bottom:0">Recent work</h2>
+    </div>
+    <a href="#" class="btn btn-secondary">View All Work</a>
+  </div>
+  <div class="portfolio-grid">
+    <div class="portfolio-item reveal">
+      <div class="portfolio-thumb thumb-fiwi">
+        <span class="thumb-label" style="color:#4a7a2e">Fiwi Herbs</span>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag">E-commerce</div>
+        <div class="portfolio-title">Fiwi Herbs</div>
+        <div class="portfolio-desc">E-commerce site for a Birmingham-based wellness products business. Custom shop, product pages and brand identity.</div>
+        <a href="https://fiwiherbs.co.uk/" class="portfolio-link" target="_blank">View live site →</a>
+      </div>
+    </div>
+    <div class="portfolio-item reveal" style="transition-delay:0.1s">
+      <div class="portfolio-thumb thumb-culture">
+        <span class="thumb-label" style="color:#c8b8f0;text-align:center;padding:0 20px">More Culture<br>Collective</span>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag">Community &amp; Events</div>
+        <div class="portfolio-title">More Culture Collective</div>
+        <div class="portfolio-desc">Website for a community organisation, dub poetry and events. Bold aesthetic that matches the energy of the work.</div>
+        <a href="https://moreculturecollective.com/" class="portfolio-link" target="_blank">View live site →</a>
+      </div>
+    </div>
+    <div class="portfolio-item reveal" style="transition-delay:0.2s">
+      <div class="portfolio-thumb thumb-stoic">
+        <span class="thumb-label" style="color:#6a5040;letter-spacing:0.1em">S.E.L.F.STOIC</span>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag">Coaching &amp; Wellbeing</div>
+        <div class="portfolio-title">S.E.L.F.STOIC</div>
+        <div class="portfolio-desc">Website for coaching, trauma support and personal development. Calm, intentional design for a sensitive audience.</div>
+        <a href="https://selfcic.co.uk/" class="portfolio-link" target="_blank">View live site →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="services-pricing">
+  <div class="pricing-header reveal">
+    <div class="eyebrow eyebrow--white">Packages</div>
+    <h2 class="pricing-h2">Website design from £1,500</h2>
+  </div>
+  <div class="pricing-grid">
+    <!-- Starter -->
+    <div class="pricing-card reveal">
+      <div class="pricing-tier">Starter</div>
+      <div class="pricing-price">£1,500</div>
+      <div class="pricing-period">One-time · payment plans available</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Up to 5 pages
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Mobile responsive design
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Basic on-page SEO
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Contact form
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          2-week turnaround
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          30-day post-launch support
+        </li>
+      </ul>
+      <button class="btn-pricing" onclick="window.open('https://tally.so/r/WOE8Rk','_blank')">Get a Quote</button>
+    </div>
+    <!-- Popular -->
+    <div class="pricing-card featured reveal" style="transition-delay:0.1s">
+      <div class="pricing-tier">Most Popular</div>
+      <div class="pricing-price">£2,750</div>
+      <div class="pricing-period">One-time · payment plans available</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Up to 10 pages
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Custom design + copywriting guidance
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Full SEO optimisation
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Blog or resources section
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Booking system or lead capture
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          3-week turnaround
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          60-day post-launch support
+        </li>
+      </ul>
+      <button class="btn-pricing" onclick="window.open('https://tally.so/r/WOE8Rk','_blank')">Get a Quote</button>
+    </div>
+    <!-- Full Service -->
+    <div class="pricing-card reveal" style="transition-delay:0.2s">
+      <div class="pricing-tier">Full Service</div>
+      <div class="pricing-price">£4,750</div>
+      <div class="pricing-period">One-time · payment plans available</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Unlimited pages
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          E-commerce or membership
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Brand identity included
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Full SEO strategy
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Custom integrations
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          4-week turnaround
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7L5.5 9.5L11 4.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          90-day post-launch support
+        </li>
+      </ul>
+      <button class="btn-pricing" onclick="window.open('https://tally.so/r/WOE8Rk','_blank')">Get a Quote</button>
+    </div>
+  </div>
+  <p class="pricing-note">All packages include payment plan options. Prices exclude VAT. Add-ons: copywriting, photography sourcing, ongoing maintenance.</p>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="test-header reveal">
+    <div>
+      <div class="eyebrow">Testimonials</div>
+      <h2 class="section-h2" style="margin-bottom:0">What clients say</h2>
+    </div>
+    <p class="section-body">Real feedback from Birmingham businesses, side hustlers and entrepreneurs who've worked with Onika directly.</p>
+  </div>
+  <div class="test-grid">
+    <div class="test-card reveal">
+      <div class="test-stars">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="#8E6E46"><path d="M6.5 1L8 5H12.5L9 7.5L10.5 12L6.5 9.5L2.5 12L4 7.5L0.5 5H5L6.5 1Z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="#8E6E46"><path d="M6.5 1L8 5H12.5L9 7.5L10.5 12L6.5 9.5L2.5 12L4 7.5L0.5 5H5L6.5 1Z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="#8E6E46"><path d="M6.5 1L8 5H12.5L9 7.5L10.5 12L6.5 9.5L2.5 12L4 7.5L0.5 5H5L6.5 1Z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="#8E6E46"><path d="M6.5 1L8 5H12.5L9 7.5L10.5 12L6.5 9.5L2.5 12L4 7.5L0.5 5H5L6.5 1Z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="#8E6E46"><path d="M6.5 1L8 5H12.5L9 7.5L10.5 12L6.5 9.5L2.5 12L4 7.5L0.5 5H5L6.5 1Z"/></svg>
+      </div>
+      <p class="test-quote">Onika completely transformed my online presence. She understood exactly what I needed and delivered a site that truly represents my brand.</p>
+      <div class="test-author">Amelle</div>
+      <div class="test-role">E-commerce Business Owner, Birmingham</div>
+    </div>
+    <div class="test-card reveal" style="transition-delay:0.1s">
+      <div class="test-stars">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="#8E6E46"><path d="M6.5 1L8 5H12.5L9 7.5L10.5 12L6.5 9.5L2.5 12L4 7.5L0.5 5H5L6.5 1Z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="#8E6E46"><path d="M6.5 1L8 5H12.5L9 7.5L10.5 12L6.5 9.5L2.5 12L4 7.5L0.5 5H5L6.5 1Z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="#8E6E46"><path d="M6.5 1L8 5H12.5L9 7.5L10.5 12L6.5 9.5L2.5 12L4 7.5L0.5 5H5L6.5 1Z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="#8E6E46"><path d="M6.5 1L8 5H12.5L9 7.5L10.5 12L6.5 9.5L2.5 12L4 7.5L0.5 5H5L6.5 1Z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="#8E6E46"><path d="M6.5 1L8 5H12.5L9 7.5L10.5 12L6.5 9.5L2.5 12L4 7.5L0.5 5H5L6.5 1Z"/></svg>
+      </div>
+      <p class="test-quote">Working with Onika was such a breath of fresh air. Professional, warm, and the website she built for me is everything I envisioned and more.</p>
+      <div class="test-author">Pam</div>
+      <div class="test-role">Wellness Coach &amp; Social Enterprise Owner, Birmingham</div>
+    </div>
+    <div class="test-card reveal" style="transition-delay:0.2s">
+      <div class="test-stars">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="#8E6E46"><path d="M6.5 1L8 5H12.5L9 7.5L10.5 12L6.5 9.5L2.5 12L4 7.5L0.5 5H5L6.5 1Z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="#8E6E46"><path d="M6.5 1L8 5H12.5L9 7.5L10.5 12L6.5 9.5L2.5 12L4 7.5L0.5 5H5L6.5 1Z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="#8E6E46"><path d="M6.5 1L8 5H12.5L9 7.5L10.5 12L6.5 9.5L2.5 12L4 7.5L0.5 5H5L6.5 1Z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="#8E6E46"><path d="M6.5 1L8 5H12.5L9 7.5L10.5 12L6.5 9.5L2.5 12L4 7.5L0.5 5H5L6.5 1Z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="#8E6E46"><path d="M6.5 1L8 5H12.5L9 7.5L10.5 12L6.5 9.5L2.5 12L4 7.5L0.5 5H5L6.5 1Z"/></svg>
+      </div>
+      <p class="test-quote">I was worried about the cost but Onika made it affordable and straightforward. My customers can now find me online and bookings have gone up since launch.</p>
+      <div class="test-author">Mark</div>
+      <div class="test-role">Mechanic &amp; Car Repairs, Birmingham</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band" id="contact">
+  <div>
+    <h2 class="cta-band-title">Ready to get your business online?</h2>
+    <p class="cta-band-sub">Free 20-minute discovery call. No sales pressure, no obligation. Based in Great Barr, serving UK-wide.</p>
+  </div>
+  <div class="cta-band-actions">
+    <a href="https://tally.so/r/WOE8Rk" class="btn btn-white" target="_blank">Book Free Discovery Call</a>
+    <a href="https://wa.me/447901154628" class="btn btn-ghost" target="_blank">07901 154 628</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Onika Sabrina Design</div>
+      <p class="footer-brand-body">Website designer in Great Barr, Birmingham. Serving side hustles &amp; small businesses UK-wide. Affordable websites from £1,500 with a 2–4 week turnaround.</p>
+      <div class="footer-social">
+        <a href="https://www.youtube.com/@Onika.Sabrina.Design" class="footer-social-link" target="_blank" aria-label="YouTube">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="3.5" width="14" height="9" rx="2" stroke="#8a9a74" stroke-width="1.2"/><path d="M6.5 5.5L10.5 8L6.5 10.5V5.5Z" fill="#8a9a74"/></svg>
+        </a>
+        <a href="https://www.instagram.com/onika.sabrina.design/" class="footer-social-link" target="_blank" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="13" height="13" rx="3.5" stroke="#8a9a74" stroke-width="1.2"/><circle cx="8" cy="8" r="3" stroke="#8a9a74" stroke-width="1.2"/><circle cx="11.5" cy="4.5" r="0.8" fill="#8a9a74"/></svg>
+        </a>
+        <a href="https://wa.me/447901154628" class="footer-social-link" target="_blank" aria-label="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="#8a9a74" stroke-width="1.2"/><path d="M5.5 5.5C5.5 5.5 6 7 7 8C8 9 9.5 9.5 9.5 9.5L10.5 8.5C10.5 8.5 9.5 8 9 7.5L8.5 7C8.5 7 9 6 8.5 5.5C8 5 7 5 7 5L5.5 5.5Z" stroke="#8a9a74" stroke-width="1" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-col-links">
+        <li><a href="#">Website Design</a></li>
+        <li><a href="#">E-commerce</a></li>
+        <li><a href="#">SEO Optimisation</a></li>
+        <li><a href="#">Booking Systems</a></li>
+        <li><a href="#services-pricing">View Pricing</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Areas Served</div>
+      <ul class="footer-col-links">
+        <li><a href="#">Great Barr</a></li>
+        <li><a href="#">Perry Barr</a></li>
+        <li><a href="#">Handsworth</a></li>
+        <li><a href="#">West Bromwich</a></li>
+        <li><a href="#">Sutton Coldfield</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-col-links">
+        <li><a href="#about">About Onika</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#">Articles</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="mailto:OnikaSabrina@gmail.com">OnikaSabrina@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© Onika Sabrina Design 2026. All rights reserved.</span>
+    <div class="footer-legal">
+      <a href="#">Cookie Policy</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">FAQ</a>
+    </div>
+    <span class="footer-loc">Great Barr, Birmingham · UK</span>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu toggle
+  const toggle = document.getElementById('menuToggle');
+  const menu = document.getElementById('mobileMenu');
+  toggle.addEventListener('click', () => {
+    menu.classList.toggle('open');
+  });
+  menu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => menu.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
